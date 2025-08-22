@@ -1,0 +1,134 @@
+:root {
+  --bg: #08111f;
+  --panel: #101c31;
+  --line: #35527a;
+  --text: #e9f3ff;
+  --muted: #a2b7d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 10%, #213f6a 0, transparent 35%),
+    radial-gradient(circle at 86% 16%, #43245a 0, transparent 32%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
+}
+
+.app {
+  width: min(96vw, 1320px);
+  margin: 1rem auto;
+  border: 1px solid #3f5f88;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #14233b, #101a2d);
+  padding: 1rem;
+}
+
+h1, h2, h3 { margin: 0; }
+
+p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.55rem;
+  margin: 0.9rem 0;
+}
+
+label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.4rem;
+  font-size: 0.85rem;
+}
+
+input,
+button {
+  border: 1px solid #4e6f9f;
+  border-radius: 10px;
+  font: inherit;
+  background: #182c4d;
+  color: var(--text);
+  padding: 0.45rem 0.58rem;
+}
+
+input[type="range"],
+input[type="color"] { grid-column: 1 / -1; }
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover { border-color: #84a7d5; }
+
+.boards {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.6rem;
+}
+
+article {
+  border: 1px solid #415f87;
+  border-radius: 12px;
+  background: #13223b;
+  padding: 0.55rem;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid #496794;
+  border-radius: 10px;
+  background: #f7fbff;
+  margin-top: 0.4rem;
+}
+
+.metrics {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.5rem;
+}
+
+.metrics article {
+  background: #152842;
+}
+
+.metrics h3 {
+  font-size: 0.82rem;
+  color: #abc2e1;
+}
+
+.metrics p {
+  margin: 0.32rem 0 0;
+  color: #f4f9ff;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.log-wrap {
+  margin-top: 0.75rem;
+}
+
+pre {
+  margin: 0.35rem 0 0;
+  border: 1px solid #43638f;
+  border-radius: 10px;
+  background: #0f1b30;
+  min-height: 140px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 0.55rem;
+  font: 12px/1.4 "JetBrains Mono", monospace;
+}
+
+@media (max-width: 1020px) {
+  .boards { grid-template-columns: 1fr; }
+}
